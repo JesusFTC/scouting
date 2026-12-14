@@ -64,7 +64,7 @@ git push -u origin main
 | `supabase.sql` | Tablas y permisos de la base de datos |
 | `sw.js` | Hace que la app abra sin internet |
 | `manifest.webmanifest`, `icon*.png`, `icon.svg` | Instalación como app |
-| `vendor/` | Librerías: Supabase (v2.45.4) y SheetJS para Excel (v0.18.5) |
+| `vendor/` | Librerías: Supabase (v2.119.2) y SheetJS para Excel (v0.18.5) |
 
 ## Cuando cambies la app
 

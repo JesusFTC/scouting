@@ -1,6 +1,6 @@
 // Service worker: guarda la app para que abra sin internet en los eventos.
 // Sube el número de versión cada vez que cambies archivos de la app.
-const CACHE = 'scouting-v1';
+const CACHE = 'scouting-v2';
 const FILES = [
   './',
   'index.html',
