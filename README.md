@@ -1,71 +1,78 @@
-# Scouting FRC y FTC
+<p align="center">
+  <img src="icon-192.png" width="96" alt="Scouting">
+</p>
 
-App web de scouting para FIRST Robotics, con dos secciones:
+<h1 align="center">Scouting FRC y FTC</h1>
 
-- **FTC – BIOBUZZ 2026-27**: captura de partidos por robot (auto, teleop, final y observaciones), fichas de pits, tabla de equipos con promedios y aporte estimado, y exportación a Excel.
-- **FRC – 2027**: lista para agregar el juego cuando se publique el manual en enero.
+<p align="center">
+  App de scouting para FIRST Robotics, hecha para usarse en el evento: rápida de capturar, funciona sin WiFi y todo el equipo ve los mismos datos.
+</p>
 
-Los puntos siguen el *Competition Manual* de BIOBUZZ, versión TU13 (tabla 10-2).
+<p align="center">
+  <a href="https://jesusftc.github.io/scouting/"><strong>Abrir la app →</strong></a>
+</p>
 
-## Cómo funciona
+---
 
-- Es una página estática: se publica gratis en **GitHub Pages**.
-- Los datos se guardan primero en cada dispositivo, así que **funciona sin internet** en los eventos.
-- Cuando hay internet, se sincronizan con una base de datos **Supabase** (Postgres), y todos los scouts ven lo mismo en tiempo real.
-- Se puede **instalar** en el celular o tablet como una app (Agregar a pantalla de inicio).
-- Si no configuras Supabase, la app funciona igual, pero cada dispositivo guarda solo lo suyo. Para juntar datos, usa el código de transferencia de la pestaña Datos.
+## Temporadas
 
-## 1. Crear la base de datos (Supabase, gratis)
+| Programa | Temporada | Estado |
+| --- | --- | --- |
+| **FTC** | BIOBUZZ 2026-27 | Lista para usarse |
+| **FRC** | 2027 | Se agrega cuando se publique el juego en enero |
 
-1. Crea una cuenta en <https://supabase.com> y un proyecto nuevo.
-2. Abre **SQL Editor → New query**, pega el contenido de [`supabase.sql`](supabase.sql) y pulsa **Run**.
-3. Ve a **Project Settings → API** y copia:
-   - **Project URL**
-   - **anon public key**
-4. Pégalos en [`config.js`](config.js):
+La puntuación de BIOBUZZ sigue el *Competition Manual* oficial (versión TU13).
 
-   ```js
-   window.SCOUT_CONFIG = {
-     supabaseUrl: 'https://TU-PROYECTO.supabase.co',
-     supabaseKey: 'TU-ANON-KEY'
-   };
-   ```
+## Qué hace
 
-> La *anon key* está hecha para ir en páginas públicas. **Nunca** pongas la *service_role key* en este repositorio.
-> Con las reglas de `supabase.sql`, cualquiera que tenga el link de la app puede leer y escribir registros de scouting. No guardes datos privados.
+### Captura de partidos
+Un scout sigue a un robot por partido y registra todo con botones grandes, sin usar el teclado:
 
-## 2. Publicar en GitHub Pages
+- **Auto:** LEAVE, PARK, lanzamientos al CELL (anotados y fallados) y HIVE TIPS.
+- **Teleop:** lanzamientos, HIVE TIPS, POLLEN y NECTAR en FLOWERS, Bottom NECTAR y elementos al GARDEN.
+- **Final:** PARK, TIPS totales de la alianza (para los POLLINATOR RP) y puntaje final.
+- **Observaciones:** defensa, nivel del piloto, fouls, si se descompuso y notas.
 
-1. Crea un repositorio en GitHub (por ejemplo `scouting`) y sube estos archivos.
-2. En el repositorio: **Settings → Pages → Build and deployment**.
-   - *Source*: **Deploy from a branch**
-   - *Branch*: **main** y carpeta **/ (root)**
-3. En un par de minutos la app queda en `https://TU-USUARIO.github.io/scouting/`.
+Mientras captura, la app calcula en vivo los puntos que aportó el robot. Al guardar, el número de partido avanza solo al siguiente.
 
-Desde la terminal, dentro de esta carpeta:
+### Pit scouting
+Una ficha por equipo: tren motriz, qué puede hacer (lanzar, FLOWERS, NECTAR, GARDEN), capacidad de carga y su autónomo.
 
-```powershell
-git remote add origin https://github.com/TU-USUARIO/scouting.git
-git push -u origin main
-```
+### Análisis por equipo
+Una tabla que se puede ordenar con lo que importa para elegir alianza:
 
-## 3. Usarla en el evento
+- Aporte promedio y máximo
+- HIVE TIPS por partido
+- Porcentaje de acierto al lanzar
+- Elementos en FLOWERS
+- Porcentaje de PARK final
 
-1. Cada scout abre el link **una vez con internet**, para que la app quede guardada en su dispositivo.
-2. En el celular: menú del navegador → **Agregar a pantalla de inicio**.
-3. En el evento, aunque no haya WiFi, la app abre y guarda los partidos. Cuando vuelve el internet, se suben solos.
+Al tocar un equipo ves su historial partido por partido, las notas de los scouts y su ficha de pit.
 
-## Archivos
+### Exportar
+- **Excel (.xlsx)** con tres hojas: Partidos, Pits y Resumen por equipo.
+- **CSV** para pegar en Google Sheets.
 
-| Archivo | Para qué sirve |
+## Hecha para el evento
+
+- **Sin internet:** cada partido se guarda primero en el dispositivo. Si se cae el WiFi no se pierde nada, y todo se sube solo cuando vuelve la conexión.
+- **En tiempo real:** lo que captura un scout aparece al instante en los dispositivos de los demás.
+- **Se instala como app:** en el celular o la tablet, con *Agregar a pantalla de inicio*.
+- **Modo claro y oscuro**, según el dispositivo.
+
+## Cómo se calcula el aporte
+
+| Acción | Puntos |
 | --- | --- |
-| `index.html` | La app completa |
-| `config.js` | URL y clave de Supabase |
-| `supabase.sql` | Tablas y permisos de la base de datos |
-| `sw.js` | Hace que la app abra sin internet |
-| `manifest.webmanifest`, `icon*.png`, `icon.svg` | Instalación como app |
-| `vendor/` | Librerías: Supabase (v2.119.2) y SheetJS para Excel (v0.18.5) |
+| LEAVE (auto) | 3 |
+| PARK (auto y final) | 5 cada uno |
+| HIVE TIP | 20 |
+| POLLEN o NECTAR en FLOWER | 2 |
+| Bottom NECTAR | 5 |
+| Elemento en el GARDEN | 1 |
 
-## Cuando cambies la app
+Los HIVE TIPS y las FLOWERS son logros de alianza, así que el aporte por robot es una estimación: se le dan los TIPS al robot que los provocó.
 
-Sube el número de `CACHE` en `sw.js` (por ejemplo `scouting-v2`) para que los dispositivos descarguen la nueva versión.
+## Hecha con
+
+HTML, CSS y JavaScript sin frameworks · [Supabase](https://supabase.com) para la base de datos · [SheetJS](https://sheetjs.com) para Excel · GitHub Pages
