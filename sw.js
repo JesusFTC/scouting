@@ -1,12 +1,14 @@
 // Service worker: guarda la app para que abra sin internet en los eventos.
 // Sube el número de versión cada vez que cambies archivos de la app.
-const CACHE = 'scouting-v3';
+const CACHE = 'scouting-v4';
 const FILES = [
   './',
   'index.html',
   'config.js',
   'manifest.webmanifest',
-  'icon.svg',
+  'favicon.png',
+  'logo.png',
+  'icon-maskable.png',
   'icon-192.png',
   'icon-512.png',
   'vendor/supabase.js',

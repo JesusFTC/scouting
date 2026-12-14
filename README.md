@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="icon-192.png" width="96" alt="Scouting">
+  <img src="logo.png" width="120" alt="Samurai Code">
 </p>
 
-<h1 align="center">Scouting FRC y FTC</h1>
+<h1 align="center">Scouting · Samurai Code</h1>
 
 <p align="center">
   App de scouting para FIRST Robotics, hecha para usarse en el evento: rápida de capturar, funciona sin WiFi y todo el equipo ve los mismos datos.
