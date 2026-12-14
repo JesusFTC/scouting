@@ -1,6 +1,6 @@
 // Service worker: guarda la app para que abra sin internet en los eventos.
 // Sube el número de versión cada vez que cambies archivos de la app.
-const CACHE = 'scouting-v2';
+const CACHE = 'scouting-v3';
 const FILES = [
   './',
   'index.html',
@@ -36,7 +36,8 @@ self.addEventListener('fetch', e => {
   if (!sameOrigin && !isFont) return;
 
   e.respondWith(
-    fetch(req)
+    // no-cache: siempre pregunta al servidor si hay versión nueva (GitHub Pages guarda 10 min si no)
+    fetch(sameOrigin ? new Request(req, { cache: 'no-cache' }) : req)
       .then(res => {
         if (res.ok || res.type === 'opaque') {
           const copy = res.clone();
